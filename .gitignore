@@ -1,0 +1,4 @@
+*.journal
+coverage.out
+/api
+/wallet
