@@ -1,0 +1,36 @@
+### Exemplos para a extensão REST Client do VS Code (ou adapte para curl/Insomnia)
+
+@base = http://localhost:8080
+
+### Criar conta
+POST {{base}}/accounts
+Content-Type: application/json
+
+{ "owner": "Maria da Silva" }
+
+### Depositar R$ 1.500,00 (valores sempre em centavos)
+POST {{base}}/accounts/ID_DA_CONTA/deposits
+Content-Type: application/json
+Idempotency-Key: deposito-0001
+
+{ "amount_cents": 150000 }
+
+### Sacar R$ 200,00
+POST {{base}}/accounts/ID_DA_CONTA/withdrawals
+Content-Type: application/json
+Idempotency-Key: saque-0001
+
+{ "amount_cents": 20000 }
+
+### Transferir R$ 45,90
+POST {{base}}/transfers
+Content-Type: application/json
+Idempotency-Key: pix-0001
+
+{ "from": "ID_ORIGEM", "to": "ID_DESTINO", "amount_cents": 4590 }
+
+### Consultar saldo
+GET {{base}}/accounts/ID_DA_CONTA
+
+### Extrato (mais recentes primeiro)
+GET {{base}}/accounts/ID_DA_CONTA/statement?limit=20
